@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# パスワード強度チェッカー
 
-## Getting Started
+パスワードの強度をリアルタイムで判定し、改善アドバイスを提供する Web アプリケーション。
 
-First, run the development server:
+## 機能
+
+- パスワード強度の 7 段階評価
+- 視覚的な強度バー表示（色とゲージ）
+- 具体的な改善アドバイス
+- レスポンシブデザイン
+
+## 判定基準
+
+以下の 7 項目でパスワードを評価：
+
+1. 8 文字以上の長さ
+2. 小文字を含む
+3. 大文字を含む
+4. 数字を含む
+5. 特殊文字を含む
+6. 同じ文字の 3 回以上連続なし
+7. 12 文字以上（推奨）
+
+## セットアップ
 
 ```bash
+# リポジトリをクローン
+git clone [repository-url]
+cd password-checker-next
+
+# 依存関係をインストール
+npm install
+
+# 開発サーバーを起動
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ブラウザで `http://localhost:3000` にアクセス
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 使用方法
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. パスワード入力欄にパスワードを入力
+2. 「判定する」ボタンをクリック
+3. 強度バーと改善アドバイスを確認
 
-## Learn More
+## 技術スタック
 
-To learn more about Next.js, take a look at the following resources:
+- Next.js 14
+- React 18
+- TypeScript
+- Tailwind CSS
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ビルド
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# 本番用ビルド
+npm run build
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# 本番サーバー起動
+npm start
+```
